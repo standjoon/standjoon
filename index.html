@@ -138,52 +138,74 @@
 				transform: scale(1.1);
 			}
 
-			/* 반투명 흰색 전체 화면 오버레이 메뉴 스타일 */
-			.mobile-overlay {
-				display: none; 
+			.lego-nav {
 				position: fixed;
-				top: 0;
-				left: 0;
-				width: 100vw;
-				height: 100vh;
-				background-color: rgba(255, 255, 255, 0.92); /* 반투명 흰색 배경 */
-				backdrop-filter: blur(10px);
-				-webkit-backdrop-filter: blur(10px);
-				z-index: 99999;
-				justify-content: center;
+				top: 30px;
+				left: 100px;
+				z-index: 10004;
+				background: #fff;
+			}
+
+			.lego-nav[hidden] {
+				display: none;
+			}
+
+			.lego-nav ul {
+				display: flex;
 				align-items: center;
-			}
-
-			.mobile-overlay.is-visible {
-				display: flex !important;
-			}
-
-			.mobile-menu-list {
+				gap: 0.75rem;
+				min-height: 60px;
 				list-style: none;
-				padding: 0;
 				margin: 0;
-				text-align: center;
+				padding: 0;
 			}
 
-			.mobile-menu-list li {
-				margin: 1.8em 0;
+			.lego-nav li {
+				padding: 0;
+				animation: lego-nav-enter 150ms ease-out both;
 			}
 
-			.mobile-menu-list li a {
-				font-family: 'Oswald', sans-serif;
-				font-size: 2.2em;
-				font-weight: 700;
-				letter-spacing: 1px;
-				color: #252122; /* 진한 글자색 */
+			.lego-nav li:nth-child(2) { animation-delay: 18ms; }
+			.lego-nav li:nth-child(3) { animation-delay: 36ms; }
+			.lego-nav li:nth-child(4) { animation-delay: 54ms; }
+
+			.lego-nav a {
+				display: flex;
+				align-items: center;
+				min-height: 44px;
+				padding: 0 0.4rem;
+				color: #555;
+				font-size: 0.95rem;
+				letter-spacing: 0.1em;
 				text-decoration: none;
-				background: transparent;
-				box-shadow: none;
-				transition: color 0.2s ease;
+				text-transform: uppercase;
 			}
 
-			.mobile-menu-list li a:hover {
-				color: #d52349;
-				background: transparent;
+			.lego-nav a:hover,
+			.lego-nav a:focus-visible,
+			.lego-nav a[aria-current="page"] {
+				color: #111;
+				text-decoration: underline;
+				text-underline-offset: 0.3em;
+			}
+
+			@keyframes lego-nav-enter {
+				from { opacity: 0; transform: translateX(-8px); }
+				to { opacity: 1; transform: translateX(0); }
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.lego-nav li { animation: none; }
+			}
+
+			@media screen and (max-width: 736px) {
+				.lego-nav { top: 20px; left: 75px; }
+				.lego-nav ul { min-height: 45px; }
+			}
+
+			@media screen and (max-width: 480px) {
+				.lego-nav { top: 70px; left: 20px; }
+				.lego-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
 			}
 
 			/* 📱 모바일 화면(폭 736px 이하) 대응 */
@@ -217,7 +239,15 @@
 	</head>
 	<body class="is-preload">
 		<!-- 모서리 빨간 레고 버튼 -->
-		<button id="customMenuBtn" class="custom-mobile-btn" type="button">Menu</button>
+		<button id="customMenuBtn" class="custom-mobile-btn" type="button" aria-controls="legoNav" aria-expanded="false">Menu</button>
+		<nav id="legoNav" class="lego-nav" aria-label="Main navigation" hidden>
+			<ul>
+				<li><a href="index.html" aria-current="page">Home</a></li>
+				<li><a href="profile.html">Profile</a></li>
+				<li><a href="Architecture.html">Architecture</a></li>
+				<li><a href="Artwork.html">Artwork</a></li>
+			</ul>
+		</nav>
 
 		<div id="page-wrapper">
 			
@@ -245,16 +275,6 @@
 
 		</div>
 
-		<!-- 반투명 흰색 풀스크린 오버레이 메뉴 구조 -->
-		<div id="mobileMenuOverlay" class="mobile-overlay">
-			<ul class="mobile-menu-list">
-				<li><a href="index.html">Home</a></li>
-				<li><a href="profile.html">Profile</a></li>
-				<li><a href="Architecture.html">Architecture</a></li>
-				<li><a href="Artwork.html">Artwork</a></li>
-			</ul>
-		</div>
-
 		<!-- Scripts -->
 		<script src="assets/js/jquery.min.js"></script>
 		<script src="assets/js/jquery.dropotron.min.js"></script>
@@ -263,7 +283,7 @@
 		<script src="assets/js/util.js"></script>
 		<script src="assets/js/main.js"></script>
 
-		<!-- 토글 및 빈 배경 클릭 시 닫기 제어 스크립트 -->
+		<!-- 레고 이미지 및 메뉴 동작 -->
 		<script>
 			document.addEventListener("DOMContentLoaded", function() {
 				const legoBox = document.querySelector(".hover-image-box");
@@ -276,34 +296,30 @@
 					// Keep the default pose if the hover image fails to load.
 				});
 
-				const btn = document.getElementById('customMenuBtn');
-				const overlay = document.getElementById('mobileMenuOverlay');
-				const links = document.querySelectorAll('.mobile-menu-list a');
+				const button = document.getElementById("customMenuBtn");
+				const nav = document.getElementById("legoNav");
 
-				// 1. 레고 버튼 누를 때 토글
-				if (btn && overlay) {
-					btn.addEventListener('click', function(e) {
-						e.preventDefault();
-						e.stopPropagation();
-						overlay.classList.toggle('is-visible');
-					});
+				function setMenuOpen(open) {
+					nav.hidden = !open;
+					button.setAttribute("aria-expanded", String(open));
 				}
 
-				// 2. 메뉴 글자를 누를 때 이동하며 닫기
-				links.forEach(function(link) {
-					link.addEventListener('click', function() {
-						overlay.classList.remove('is-visible');
-					});
+				button.addEventListener("click", function() {
+					setMenuOpen(nav.hidden);
 				});
 
-				// 3. 오버레이 빈 여백(배경)을 클릭했을 때 닫히는 기능
-				if (overlay) {
-					overlay.addEventListener('click', function(e) {
-						if (e.target === overlay) {
-							overlay.classList.remove('is-visible');
-						}
-					});
-				}
+				document.addEventListener("click", function(event) {
+					if (!nav.hidden && !button.contains(event.target) && !nav.contains(event.target)) {
+						setMenuOpen(false);
+					}
+				});
+
+				document.addEventListener("keydown", function(event) {
+					if (event.key === "Escape" && !nav.hidden) {
+						setMenuOpen(false);
+						button.focus();
+					}
+				});
 			});
 		</script>
 	</body>
