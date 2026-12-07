@@ -177,6 +177,57 @@
 					font-size: 0.9rem;
 				}
 			}
+
+			.profile-section + .profile-section {
+				margin-top: 3rem;
+			}
+
+			.profile-section h3 {
+				margin: 0 0 1rem;
+				color: #a94b00;
+				font-size: 1rem;
+				letter-spacing: 0.04em;
+			}
+
+			.profile-records, .profile-projects {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+
+			.profile-records > li {
+				display: grid;
+				grid-template-columns: 7em minmax(0, 1fr);
+				gap: 0 1rem;
+				padding: 0.2rem 0;
+			}
+
+			.profile-awards > li {
+				grid-template-columns: 7em minmax(0, 1fr) 6.5em;
+			}
+
+			.profile-date {
+				white-space: nowrap;
+			}
+
+			.profile-projects {
+				margin: 0.4rem 0 0.8rem;
+			}
+
+			.profile-projects > li {
+				padding: 0;
+			}
+
+			@media screen and (max-width: 480px) {
+				.profile-records > li, .profile-awards > li {
+					grid-template-columns: 6em minmax(0, 1fr);
+					column-gap: 0.65rem;
+				}
+
+				.profile-result {
+					grid-column: 2;
+				}
+			}
 		</style>
 	</head>
 	<body class="is-preload">
@@ -202,7 +253,94 @@
 				<h2 class="profile-title">Profile</h2>
 				<div class="profile-content">
 					<p>안녕하세요. 서준형입니다.</p>
-					<p>이곳은 공사중입니다.</p>
+					<section class="profile-section">
+						<h3>COMPETITION / AWARD</h3>
+						<ul class="profile-records profile-awards">
+							<li>
+								<span class="profile-date">2023. 03</span>
+								<span>NONARCHITECTURE - POST-NUCLEAR POWER PLANT</span>
+								<span class="profile-result">[FINALIST]</span>
+							</li>
+							<li>
+								<span class="profile-date">2023. 09</span>
+								<span>노들 글로벌 예술섬 전국 아이디어 공모전</span>
+								<span class="profile-result">[우수]</span>
+							</li>
+							<li>
+								<span class="profile-date">2024. 07</span>
+								<span>BUILDNER - UNDER BRIDGE</span>
+								<span class="profile-result">[3rd PRIZE]</span>
+							</li>
+							<li>
+								<span class="profile-date">2024. 08</span>
+								<span>공간국제학생건축상</span>
+							</li>
+							<li>
+								<span class="profile-date">2024. 10</span>
+								<span>대구국제건축대전</span>
+								<span class="profile-result">[입선]</span>
+							</li>
+							<li>
+								<span class="profile-date">2024. 10</span>
+								<span>상상유니브 블루파빌리온</span>
+								<span class="profile-result">[장려]</span>
+							</li>
+							<li>
+								<span class="profile-date">2025</span>
+								<span>영남대학교 졸업전시전</span>
+								<span class="profile-result">[은상]</span>
+							</li>
+						</ul>
+					</section>
+					<section class="profile-section">
+						<h3>EXPERIENCE</h3>
+						<ul class="profile-records">
+							<li>
+								<span class="profile-date">2023 - 2025</span>
+								<div>
+									건축학부 건축학전공 학부연구생
+									<ul class="profile-projects">
+										<li>2023 서울도시건축비엔날레 100년 마스터플랜 전시</li>
+										<li>2023 송파창의혁신 공공주택 설계공모</li>
+										<li>2024 창동역 복합환승센터 국제공모</li>
+										<li>2024 한울본부 사택 제5생활관 설계공모</li>
+									</ul>
+								</div>
+							</li>
+							<li>
+								<span class="profile-date">2019. 07</span>
+								<span>하계 대학생 재능기부 봉사캠프_건축멘토링</span>
+							</li>
+							<li>
+								<span class="profile-date">2022 - 2023</span>
+								<span>건축사진연구회 부회장</span>
+							</li>
+							<li>
+								<span class="profile-date">2022 - 2025</span>
+								<span>건축사진연구회 통합 스터디 멘토</span>
+							</li>
+							<li>
+								<span class="profile-date">2024. 10</span>
+								<span>수성 국제비엔날레 학생부문 전시</span>
+							</li>
+							<li>
+								<span class="profile-date">2024. 10</span>
+								<span>상상유니브 블루파빌리온 전시</span>
+							</li>
+							<li>
+								<span class="profile-date">2025. 01</span>
+								<span>포항 이가리항 어촌 신활력증진사업 학생부문 참여 및 전시</span>
+							</li>
+							<li>
+								<span class="profile-date">2025. 02</span>
+								<span>유선엔지니어링건축사사무소 실습 (5주)</span>
+							</li>
+							<li>
+								<span class="profile-date">2025. 08</span>
+								<span>dmp건축사사무소 부산 콘서트홀 워크샵</span>
+							</li>
+						</ul>
+					</section>
 				</div>
 			</div>
 
