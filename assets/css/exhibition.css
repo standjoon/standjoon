@@ -2,15 +2,18 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	justify-content: flex-end;
+	justify-content: flex-start;
+	min-height: 44px;
 	gap: 0.5rem 1rem;
 	margin-bottom: 1rem;
 }
 
 
 .exhibition-toolbar .exhibition-toggle {
-	order: 1;
-	margin-left: auto;
+	position: fixed;
+	top: clamp(20px, 2vw, 30px);
+	right: clamp(20px, 3vw, 64px);
+	z-index: 10003;
 	display: inline-flex;
 	align-items: center;
 	gap: 0.65rem;
@@ -20,7 +23,8 @@
 	font: inherit;
 	cursor: pointer;
 	box-shadow: none;
-	background: transparent;
+	background: #fff;
+	color: #111;
 	letter-spacing: normal;
 	text-transform: none;
 }
@@ -29,12 +33,14 @@
 	content: "";
 	width: 52px;
 	height: 24px;
+	box-sizing: border-box;
+	border: 2px solid #111;
 	border-radius: 999px;
-	background: radial-gradient(circle at 12px center, #fff 7px, transparent 7.5px), #111;
+	background: radial-gradient(circle at 10px center, #111 7px, transparent 7.5px), #fff;
 }
 
 .exhibition-toggle[aria-pressed="true"]::after {
-	background: radial-gradient(circle at 40px center, #fff 7px, transparent 7.5px), #111;
+	background: radial-gradient(circle at 38px center, #fff 7px, transparent 7.5px), #111;
 }
 
 .exhibition-toggle:focus-visible {
