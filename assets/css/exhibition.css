@@ -93,7 +93,6 @@
 	grid-column: 1 / 2;
 	inset: clamp(8px, 1.2vw, 20px) calc(-1 * var(--exhibition-gutter)) -70px;
 	z-index: -1;
-	border-top: 1px solid #e7e7e5;
 	background:
 		linear-gradient(to bottom, rgb(28 31 33 / 5%), rgb(28 31 33 / 2%) 5px, transparent 13px),
 		linear-gradient(to bottom, rgb(255 255 255 / 88%), rgb(255 255 255 / 92%)),
