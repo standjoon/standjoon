@@ -2,8 +2,6 @@
 	const gallery = document.getElementById("gallery-container");
 	const toggle = document.querySelector(".exhibition-toggle");
 	const controls = document.querySelector(".exhibition-controls");
-	const previous = controls.querySelector("[data-previous]");
-	const next = controls.querySelector("[data-next]");
 	const position = controls.querySelector(".exhibition-position");
 	const cards = Array.from(gallery.querySelectorAll(".gallery-item"));
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -11,7 +9,6 @@
 
 	const links = cards.map(card => new URL(card.href));
 	let activeIndex = 0;
-	let requestedIndex = 0;
 	let lastWheelStep = -Infinity;
 	let frame = 0;
 
@@ -23,8 +20,6 @@
 		cards[activeIndex].classList.remove("is-centered");
 		activeIndex = index;
 		cards[activeIndex].classList.add("is-centered");
-		previous.disabled = index === 0;
-		next.disabled = index === cards.length - 1;
 		const text = (index + 1) + " / " + cards.length;
 		if (position.textContent !== text) position.textContent = text;
 	}
@@ -42,9 +37,9 @@
 	}
 
 	function moveTo(index, smooth = true) {
-		requestedIndex = Math.max(0, Math.min(index, cards.length - 1));
+		const targetIndex = Math.max(0, Math.min(index, cards.length - 1));
 		gallery.scrollTo({
-			left: centerOf(cards[requestedIndex]),
+			left: centerOf(cards[targetIndex]),
 			behavior: smooth && !reducedMotion.matches ? "smooth" : "instant"
 		});
 	}
@@ -59,9 +54,11 @@
 			card.href = link.href;
 		});
 		if (enabled) {
+			gallery.tabIndex = 0;
 			updatePosition(index);
 			moveTo(index, false);
 		} else {
+			gallery.removeAttribute("tabindex");
 			cards[activeIndex].classList.remove("is-centered");
 			gallery.scrollLeft = 0;
 		}
@@ -70,8 +67,6 @@
 
 	toggle.hidden = false;
 	toggle.addEventListener("click", () => setMode(!gallery.classList.contains("is-exhibition"), activeIndex));
-	previous.addEventListener("click", () => moveTo(requestedIndex - 1));
-	next.addEventListener("click", () => moveTo(requestedIndex + 1));
 
 	gallery.addEventListener("scroll", () => {
 		if (frame || !gallery.classList.contains("is-exhibition")) return;
@@ -86,9 +81,15 @@
 				updatePosition(nearest);
 				saveView(true);
 			}
-			if (performance.now() - lastWheelStep > 380) requestedIndex = nearest;
 		});
 	}, { passive: true });
+
+	gallery.addEventListener("keydown", event => {
+		if (!gallery.classList.contains("is-exhibition")) return;
+		if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+		event.preventDefault();
+		moveTo(activeIndex + (event.key === "ArrowRight" ? 1 : -1));
+	});
 
 	gallery.addEventListener("wheel", event => {
 		if (!gallery.classList.contains("is-exhibition") || event.ctrlKey ||
