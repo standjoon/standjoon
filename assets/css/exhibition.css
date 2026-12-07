@@ -2,7 +2,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	justify-content: space-between;
+	justify-content: flex-end;
 	gap: 0.5rem 1rem;
 	margin-bottom: 1rem;
 }
@@ -19,8 +19,7 @@
 	cursor: pointer;
 }
 
-.exhibition-toolbar button:hover:not(:disabled),
-.exhibition-toolbar button[aria-pressed="true"] {
+.exhibition-controls button:hover:not(:disabled) {
 	border-color: #a92b26;
 	color: #a92b26 !important;
 }
@@ -30,6 +29,37 @@
 	cursor: default;
 }
 
+.exhibition-toolbar .exhibition-toggle {
+	order: 1;
+	margin-left: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+	background: transparent;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+.exhibition-toggle::after {
+	content: "";
+	width: 52px;
+	height: 24px;
+	border-radius: 999px;
+	background: radial-gradient(circle at 12px center, #fff 7px, transparent 7.5px), #111;
+}
+
+.exhibition-toggle[aria-pressed="true"]::after {
+	background: radial-gradient(circle at 40px center, #fff 7px, transparent 7.5px), #111;
+}
+
+.exhibition-toggle:focus-visible {
+	outline: 2px solid #a92b26;
+	outline-offset: 3px;
+}
+
 .exhibition-controls {
 	display: flex;
 	align-items: center;
@@ -37,7 +67,7 @@
 }
 
 .exhibition-controls[hidden],
-.exhibition-toggle[hidden] {
+.exhibition-toolbar .exhibition-toggle[hidden] {
 	display: none;
 }
 
@@ -52,18 +82,23 @@
 	gap: 0;
 	overflow-x: auto;
 	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.gallery-grid.is-exhibition::-webkit-scrollbar {
+	display: none;
 }
 
 .is-exhibition::before,
 .is-exhibition::after {
 	content: "";
-	flex: 0 0 9%;
+	flex: 0 0 26%;
 }
 
 .is-exhibition .gallery-item {
 	display: flex;
 	flex-direction: column;
-	flex: 0 0 82%;
+	flex: 0 0 48%;
 	max-width: none;
 	margin: 0;
 	aspect-ratio: auto;
@@ -71,12 +106,17 @@
 }
 
 .is-exhibition .gallery-item + .gallery-item {
-	margin-left: 1rem;
+	margin-left: 1.25%;
 }
 
 .is-exhibition .gallery-img-box {
-	height: clamp(240px, 58vh, 640px);
+	height: clamp(165px, 46vh, 500px);
+	opacity: 0.5;
 	padding: 0;
+}
+
+.is-exhibition .is-centered .gallery-img-box {
+	opacity: 1;
 }
 
 .is-exhibition .gallery-img-box img {
@@ -91,6 +131,11 @@
 	height: auto;
 	padding: 0.8rem 0.4rem;
 	background: transparent;
+	visibility: hidden;
+}
+
+.is-exhibition .gallery-item.is-centered .overlay-text-box {
+	visibility: visible;
 }
 
 .is-exhibition .gallery-item:focus-visible {

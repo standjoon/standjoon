@@ -20,7 +20,9 @@
 	}
 
 	function updatePosition(index) {
+		cards[activeIndex].classList.remove("is-centered");
 		activeIndex = index;
+		cards[activeIndex].classList.add("is-centered");
 		previous.disabled = index === 0;
 		next.disabled = index === cards.length - 1;
 		const text = (index + 1) + " / " + cards.length;
@@ -60,6 +62,7 @@
 			updatePosition(index);
 			moveTo(index, false);
 		} else {
+			cards[activeIndex].classList.remove("is-centered");
 			gallery.scrollLeft = 0;
 		}
 		saveView(enabled);
