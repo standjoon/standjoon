@@ -281,10 +281,11 @@
 				document.querySelector("#nav .current").classList.remove("current");
 				document.querySelector('#nav a[href="Artwork.html"]').parentElement.classList.add("current");
 			}
-			if (urlParams.get("view") === "exhibition") {
+			const galleryView = urlParams.get("view");
+			if (galleryView === "exhibition" || galleryView === "all") {
 				const backUrl = new URL(backLink.href);
-				backUrl.searchParams.set("view", "exhibition");
-				backUrl.searchParams.set("project", idNum);
+				backUrl.searchParams.set("view", galleryView);
+				if (galleryView === "exhibition") backUrl.searchParams.set("project", idNum);
 				backLink.href = backUrl.href;
 			}
 

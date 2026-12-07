@@ -30,7 +30,7 @@
 			url.searchParams.set("view", "exhibition");
 			url.searchParams.set("project", links[activeIndex].searchParams.get("id"));
 		} else {
-			url.searchParams.delete("view");
+			url.searchParams.set("view", "all");
 			url.searchParams.delete("project");
 		}
 		history.replaceState(history.state, "", url);
@@ -46,11 +46,11 @@
 
 	function setMode(enabled, index = 0) {
 		gallery.classList.toggle("is-exhibition", enabled);
-		toggle.setAttribute("aria-pressed", String(enabled));
+		toggle.setAttribute("aria-pressed", String(!enabled));
 		controls.hidden = !enabled;
 		cards.forEach((card, i) => {
 			const link = new URL(links[i]);
-			if (enabled) link.searchParams.set("view", "exhibition");
+			link.searchParams.set("view", enabled ? "exhibition" : "all");
 			card.href = link.href;
 		});
 		if (enabled) {
@@ -108,8 +108,6 @@
 	}, { passive: false });
 
 	const params = new URLSearchParams(window.location.search);
-	if (params.get("view") === "exhibition") {
-		const index = links.findIndex(link => link.searchParams.get("id") === params.get("project"));
-		setMode(true, Math.max(0, index));
-	}
+	const index = links.findIndex(link => link.searchParams.get("id") === params.get("project"));
+	setMode(params.get("view") !== "all", Math.max(0, index));
 })();
