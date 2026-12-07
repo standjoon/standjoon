@@ -83,6 +83,7 @@
 	overflow-x: auto;
 	scroll-snap-type: x mandatory;
 	scrollbar-width: none;
+	mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 25%) 8%, #000 21%, #000 79%, rgb(0 0 0 / 25%) 92%, transparent);
 }
 
 .gallery-grid.is-exhibition::-webkit-scrollbar {
@@ -106,7 +107,7 @@
 }
 
 .is-exhibition .gallery-item + .gallery-item {
-	margin-left: 1.25%;
+	margin-left: 4%;
 }
 
 .is-exhibition .gallery-img-box {
