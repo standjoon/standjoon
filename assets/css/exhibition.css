@@ -169,6 +169,10 @@
 	box-shadow: 0 11px 14px -12px rgb(0 0 0 / 25%);
 }
 
+.is-exhibition .is-centered .gallery-img-box img {
+	box-shadow: 0 13px 18px -9px rgb(0 0 0 / 34%);
+}
+
 .is-exhibition .gallery-item .overlay-text-box {
 	position: absolute;
 	inset: auto auto 0 calc(100% + clamp(8px, 1.2vw, 18px));
@@ -248,11 +252,11 @@
 .gallery-barrier-shadows::after {
 	content: "";
 	position: absolute;
-	top: 91.6%;
-	width: 14%;
-	height: 5%;
+	top: 92%;
+	width: 16%;
+	height: 7%;
 	transform: translate(-50%, -50%);
-	background: radial-gradient(ellipse, rgb(0 0 0 / 18%), transparent 72%);
+	background: radial-gradient(ellipse, rgb(0 0 0 / 30%), rgb(0 0 0 / 12%) 42%, transparent 72%);
 }
 
 .gallery-barrier-shadows::before {
