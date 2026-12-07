@@ -57,6 +57,10 @@
 	font-size: 0.9rem;
 }
 
+#page-wrapper:has(.is-exhibition) {
+	overflow-x: clip;
+}
+
 #page-wrapper:has(.is-exhibition) > #header {
 	display: none;
 }
@@ -163,7 +167,27 @@
 	pointer-events: none;
 }
 
+.gallery-barrier::before,
+.gallery-barrier::after {
+	content: "";
+	position: absolute;
+	top: 17.1%;
+	width: calc(50vw - 44.6%);
+	height: 1px;
+	transform: translateY(-50%);
+	background: #292929;
+}
+
+.gallery-barrier::before {
+	right: 94.6%;
+}
+
+.gallery-barrier::after {
+	left: 94.6%;
+}
+
 .gallery-barrier img {
+	position: relative;
 	display: block;
 	width: 100%;
 	height: auto;
