@@ -70,6 +70,9 @@
 }
 
 .page-container:has(.is-exhibition) {
+	--exhibition-gutter: clamp(16px, 3vw, 64px);
+	position: relative;
+	isolation: isolate;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-rows: minmax(min-content, 1fr) auto 1fr;
@@ -79,7 +82,20 @@
 	max-width: none;
 	margin-top: 0;
 	padding-block: 70px;
-	padding-inline: clamp(16px, 3vw, 64px);
+	padding-inline: var(--exhibition-gutter);
+	background: #fdfcfb;
+}
+
+.page-container:has(.is-exhibition)::after {
+	content: "";
+	position: absolute;
+	grid-row: 3 / 4;
+	grid-column: 1 / 2;
+	inset: 0 calc(-1 * var(--exhibition-gutter)) -70px;
+	z-index: -1;
+	border-top: 1px solid #e3dfd8;
+	background: linear-gradient(to bottom, #f1efeb, #f8f7f5);
+	pointer-events: none;
 }
 
 .page-container:has(.is-exhibition) .exhibition-toolbar {
