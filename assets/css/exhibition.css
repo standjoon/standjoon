@@ -48,20 +48,13 @@
 	outline-offset: 3px;
 }
 
-.exhibition-controls {
-	display: flex;
-	align-items: center;
-	gap: 0.6rem;
-}
-
-.exhibition-controls[hidden],
 .exhibition-toolbar .exhibition-toggle[hidden] {
 	display: none;
 }
 
-.exhibition-position {
-	min-width: 3.5ch;
-	text-align: center;
+.gallery-img-box .gallery-image-unavailable {
+	color: #666;
+	font-size: 0.9rem;
 }
 
 #page-wrapper:has(.is-exhibition) > #header {

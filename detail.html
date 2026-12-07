@@ -272,7 +272,7 @@
 			const isArtwork = urlParams.get("collection") === "artwork";
 			const artworkData = {
 				"1": { title: "Emoticon Design", img: "images/2-2 perspective.jpg" },
-				"2": { title: "Instatoon Example", img: "images/lego.png" }
+				"2": { title: "Instatoon Example", img: null }
 			};
 			const backLink = document.querySelector(".back-link");
 			if (isArtwork) {
@@ -295,11 +295,12 @@
 				document.getElementById("p-subtitle").textContent = artwork ? "2024" : "";
 				document.querySelector(".detail-content").hidden = true;
 				const image = document.getElementById("p-img");
-				if (artwork) {
+				if (artwork?.img) {
 					image.src = artwork.img;
 					image.alt = artwork.title;
 				} else {
 					image.hidden = true;
+					if (artwork) image.parentElement.textContent = "이미지 준비 중";
 				}
 			} else if (projectData[idNum]) {
 				document.getElementById('p-title').innerText = projectData[idNum].title;

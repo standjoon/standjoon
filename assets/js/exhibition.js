@@ -1,8 +1,6 @@
 (() => {
 	const gallery = document.getElementById("gallery-container");
 	const toggle = document.querySelector(".exhibition-toggle");
-	const controls = document.querySelector(".exhibition-controls");
-	const position = controls.querySelector(".exhibition-position");
 	const cards = Array.from(gallery.querySelectorAll(".gallery-item"));
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 	if (!cards.length) return;
@@ -20,8 +18,6 @@
 		cards[activeIndex].classList.remove("is-centered");
 		activeIndex = index;
 		cards[activeIndex].classList.add("is-centered");
-		const text = (index + 1) + " / " + cards.length;
-		if (position.textContent !== text) position.textContent = text;
 	}
 
 	function saveView(enabled) {
@@ -47,7 +43,6 @@
 	function setMode(enabled, index = 0) {
 		gallery.classList.toggle("is-exhibition", enabled);
 		toggle.setAttribute("aria-pressed", String(!enabled));
-		controls.hidden = !enabled;
 		cards.forEach((card, i) => {
 			const link = new URL(links[i]);
 			link.searchParams.set("view", enabled ? "exhibition" : "all");
