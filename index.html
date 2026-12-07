@@ -9,6 +9,7 @@
 		<meta property="og:title" content="standjoon" />
 		<meta property="og:description" content="archive studio" />
 
+		<link rel="preload" as="image" href="images/legochange.jpg" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +74,6 @@
 				display: block;
 				width: 100%;
 				height: auto;
-				transition: opacity 0.3s ease;
 			}
 			.hover-image-box .img-hover {
 				position: absolute;
@@ -82,12 +82,12 @@
 				width: 100%;
 				height: auto;
 				opacity: 0;
-				transition: opacity 0.3s ease;
+				pointer-events: none;
 			}
-			.hover-image-box:hover .img-default {
+			.hover-image-box.is-hover-ready:hover .img-default {
 				opacity: 0;
 			}
-			.hover-image-box:hover .img-hover {
+			.hover-image-box.is-hover-ready:hover .img-hover {
 				opacity: 1;
 			}
 
@@ -237,7 +237,7 @@
 			<div class="center-image-container">
 				<div class="hover-image-box">
 					<img src="images/lego.jpg" alt="Lego" class="img-default" />
-					<img src="images/legochange.jpg" alt="Lego Change" class="img-hover" />
+					<img src="images/legochange.jpg" alt="" class="img-hover" />
 				</div>
 				<p class="welcome-text">Welcome</p>
 				<p class="intro-text">standjoon archive studio</p>
@@ -266,6 +266,16 @@
 		<!-- 토글 및 빈 배경 클릭 시 닫기 제어 스크립트 -->
 		<script>
 			document.addEventListener("DOMContentLoaded", function() {
+				const legoBox = document.querySelector(".hover-image-box");
+				const hoverImage = legoBox.querySelector(".img-hover");
+
+				// Keep the default pose visible until the hover image can be painted.
+				hoverImage.decode().then(function() {
+					legoBox.classList.add("is-hover-ready");
+				}).catch(function() {
+					// Keep the default pose if the hover image fails to load.
+				});
+
 				const btn = document.getElementById('customMenuBtn');
 				const overlay = document.getElementById('mobileMenuOverlay');
 				const links = document.querySelectorAll('.mobile-menu-list a');
