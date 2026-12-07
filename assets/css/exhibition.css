@@ -147,3 +147,40 @@
 	outline-offset: -3px;
 }
 
+
+.gallery-barrier {
+	display: none;
+}
+
+.gallery-grid.is-exhibition + .gallery-barrier {
+	display: block;
+	position: relative;
+	align-self: start;
+	justify-self: center;
+	width: min(100%, 720px, 65svh);
+	margin: 0;
+	container-type: inline-size;
+	pointer-events: none;
+}
+
+.gallery-barrier img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.gallery-barrier figcaption {
+	position: absolute;
+	top: 24%;
+	left: 50%;
+	width: 10%;
+	transform: translate(-50%, -50%);
+	margin: 0;
+	text-align: center;
+	color: #191919;
+	font-family: 'NanumHuman', sans-serif;
+	font-size: clamp(6px, 1.3cqw, 10px);
+	font-weight: 700;
+	line-height: 1.2;
+	word-break: keep-all;
+}
