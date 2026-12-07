@@ -1,0 +1,93 @@
+.custom-mobile-btn {
+	display: block !important;
+	position: fixed;
+	top: 30px;
+	left: 30px;
+	width: 60px;
+	height: 60px;
+	background-image: url('../../images/red.png');
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-color: transparent;
+	border: none;
+	cursor: pointer;
+	z-index: 10005;
+	text-indent: -9999px;
+	transition: transform 0.2s ease;
+}
+
+.custom-mobile-btn:hover {
+	transform: scale(1.1);
+}
+
+.lego-nav {
+	position: fixed;
+	top: 30px;
+	left: 100px;
+	z-index: 10004;
+	background: #fff;
+}
+
+.lego-nav[hidden] {
+	display: none;
+}
+
+.lego-nav ul {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: 60px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lego-nav li {
+	padding: 0;
+	animation: lego-nav-enter 150ms ease-out both;
+}
+
+.lego-nav li:nth-child(2) { animation-delay: 18ms; }
+.lego-nav li:nth-child(3) { animation-delay: 36ms; }
+.lego-nav li:nth-child(4) { animation-delay: 54ms; }
+
+.lego-nav a {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 0.4rem;
+	color: #555;
+	font-size: 1.05rem;
+	letter-spacing: 0.1em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.lego-nav a:hover,
+.lego-nav a:focus-visible,
+.lego-nav a[aria-current="page"] {
+	color: #a92b26;
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+}
+
+@keyframes lego-nav-enter {
+	from { opacity: 0; transform: translateX(-8px); }
+	to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lego-nav li { animation: none; }
+}
+
+@media screen and (max-width: 736px) {
+	.custom-mobile-btn { top: 20px; left: 20px; width: 45px; height: 45px; }
+	.lego-nav { top: 20px; left: 75px; }
+	.lego-nav ul { min-height: 45px; }
+}
+
+@media screen and (max-width: 480px) {
+	.lego-nav { top: 70px; left: 20px; }
+	.lego-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+}

@@ -11,6 +11,8 @@
 
 		<link rel="preload" as="image" href="images/legochange.jpg" />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/lego-nav.css" />
+		<script src="assets/js/lego-nav.js" defer></script>
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&display=swap" rel="stylesheet">
@@ -33,19 +35,6 @@
 			/* 푸터/기타 영역 숨김 */
 			#footer, .wrapper { 
 				display: none !important; 
-			}
-
-			/* 상단 메뉴 글자색 고정 */
-			#nav > ul > li > a {
-				color: #333333 !important;
-				background: transparent !important;
-			}
-
-			#nav > ul > li.current > a, 
-			#nav > ul > li:hover > a {
-				background: transparent !important; 
-				color: #111111 !important;        
-				box-shadow: none !important;       
 			}
 
 			/* 중앙 이미지 및 텍스트 정렬 (PC 기준) */
@@ -114,110 +103,10 @@
 				display: none !important;
 			}
 
-			/* 🔴 모서리 빨간 레고 버튼 스타일 (60px 크기 및 호버 효과) */
-			.custom-mobile-btn {
-				display: block !important;
-				position: fixed;
-				top: 30px;
-				left: 30px;
-				width: 60px;
-				height: 60px;
-				background-image: url('images/red.png');
-				background-size: contain;
-				background-repeat: no-repeat;
-				background-position: center;
-				background-color: transparent;
-				border: none;
-				cursor: pointer;
-				z-index: 10005;
-				text-indent: -9999px;
-				transition: transform 0.2s ease;
-			}
-
-			.custom-mobile-btn:hover {
-				transform: scale(1.1);
-			}
-
-			.lego-nav {
-				position: fixed;
-				top: 30px;
-				left: 100px;
-				z-index: 10004;
-				background: #fff;
-			}
-
-			.lego-nav[hidden] {
-				display: none;
-			}
-
-			.lego-nav ul {
-				display: flex;
-				align-items: center;
-				gap: 0.75rem;
-				min-height: 60px;
-				list-style: none;
-				margin: 0;
-				padding: 0;
-			}
-
-			.lego-nav li {
-				padding: 0;
-				animation: lego-nav-enter 150ms ease-out both;
-			}
-
-			.lego-nav li:nth-child(2) { animation-delay: 18ms; }
-			.lego-nav li:nth-child(3) { animation-delay: 36ms; }
-			.lego-nav li:nth-child(4) { animation-delay: 54ms; }
-
-			.lego-nav a {
-				display: flex;
-				align-items: center;
-				min-height: 44px;
-				padding: 0 0.4rem;
-				color: #555;
-				font-size: 0.95rem;
-				letter-spacing: 0.1em;
-				text-decoration: none;
-				text-transform: uppercase;
-			}
-
-			.lego-nav a:hover,
-			.lego-nav a:focus-visible,
-			.lego-nav a[aria-current="page"] {
-				color: #111;
-				text-decoration: underline;
-				text-underline-offset: 0.3em;
-			}
-
-			@keyframes lego-nav-enter {
-				from { opacity: 0; transform: translateX(-8px); }
-				to { opacity: 1; transform: translateX(0); }
-			}
-
-			@media (prefers-reduced-motion: reduce) {
-				.lego-nav li { animation: none; }
-			}
-
-			@media screen and (max-width: 736px) {
-				.lego-nav { top: 20px; left: 75px; }
-				.lego-nav ul { min-height: 45px; }
-			}
-
-			@media screen and (max-width: 480px) {
-				.lego-nav { top: 70px; left: 20px; }
-				.lego-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
-			}
-
 			/* 📱 모바일 화면(폭 736px 이하) 대응 */
 			@media screen and (max-width: 736px) {
 				#header {
 					display: none !important;
-				}
-				.custom-mobile-btn {
-					width: 45px !important;
-					height: 45px !important;
-					top: 20px !important;
-					left: 20px !important;
 				}
 				.center-image-container {
 					margin-top: 0px !important; 
@@ -253,14 +142,6 @@
 			
 			<!-- Header (PC용) -->
 			<section id="header">
-				<nav id="nav">
-					<ul>
-						<li class="current"><a href="index.html">Home</a></li>
-						<li><a href="profile.html">Profile</a></li>
-						<li><a href="Architecture.html">Architecture</a></li>
-						<li><a href="Artwork.html">Artwork</a></li>
-					</ul>
-				</nav>
 			</section>
 
 			<!-- 중앙 이미지 및 텍스트 영역 -->
@@ -283,7 +164,7 @@
 		<script src="assets/js/util.js"></script>
 		<script src="assets/js/main.js"></script>
 
-		<!-- 레고 이미지 및 메뉴 동작 -->
+		<!-- 레고 이미지 동작 -->
 		<script>
 			document.addEventListener("DOMContentLoaded", function() {
 				const legoBox = document.querySelector(".hover-image-box");
@@ -296,30 +177,6 @@
 					// Keep the default pose if the hover image fails to load.
 				});
 
-				const button = document.getElementById("customMenuBtn");
-				const nav = document.getElementById("legoNav");
-
-				function setMenuOpen(open) {
-					nav.hidden = !open;
-					button.setAttribute("aria-expanded", String(open));
-				}
-
-				button.addEventListener("click", function() {
-					setMenuOpen(nav.hidden);
-				});
-
-				document.addEventListener("click", function(event) {
-					if (!nav.hidden && !button.contains(event.target) && !nav.contains(event.target)) {
-						setMenuOpen(false);
-					}
-				});
-
-				document.addEventListener("keydown", function(event) {
-					if (event.key === "Escape" && !nav.hidden) {
-						setMenuOpen(false);
-						button.focus();
-					}
-				});
 			});
 		</script>
 	</body>
