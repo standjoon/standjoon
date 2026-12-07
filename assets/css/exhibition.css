@@ -94,7 +94,7 @@
 	inset: clamp(8px, 1.2vw, 20px) calc(-1 * var(--exhibition-gutter)) -70px;
 	z-index: -1;
 	border-top: 1px solid #dedbd7;
-	background: linear-gradient(to bottom, rgb(48 43 37 / 12%), rgb(48 43 37 / 4%) 12px, transparent 40px), #fff;
+	background: linear-gradient(to bottom, rgb(48 43 37 / 12%), rgb(48 43 37 / 4%) 24px, transparent 80px), #fff;
 	pointer-events: none;
 }
 
@@ -212,7 +212,7 @@
 	align-self: start;
 	justify-self: center;
 	width: min(100%, 720px, 65svh);
-	margin: 0;
+	margin: clamp(18px, 3.4svh, 42px) 0 0;
 	background: linear-gradient(#292929, #292929) center 17.1% / 14.5% 1px no-repeat;
 	pointer-events: none;
 }
