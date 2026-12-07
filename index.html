@@ -80,6 +80,37 @@
 				opacity: 1;
 			}
 
+			.lego-speech {
+				position: absolute;
+				z-index: 1;
+				bottom: calc(100% + 5px);
+				left: 50%;
+				transform: translateX(-50%);
+				padding: 4px 9px;
+				border: 1px solid #d7d7d7;
+				border-radius: 6px;
+				background: #fff;
+				color: #333;
+				font-size: 0.75rem;
+				line-height: 1.4;
+				letter-spacing: 0.07em;
+				white-space: nowrap;
+				pointer-events: none;
+			}
+
+			.lego-speech::after {
+				content: "";
+				position: absolute;
+				top: 100%;
+				left: 50%;
+				width: 6px;
+				height: 6px;
+				transform: translate(-50%, -50%) rotate(45deg);
+				border-right: 1px solid #d7d7d7;
+				border-bottom: 1px solid #d7d7d7;
+				background: #fff;
+			}
+
 			.welcome-text {
 				font-family: 'Oswald', sans-serif;
 				font-size: 1rem;
@@ -149,6 +180,7 @@
 				<div class="hover-image-box">
 					<img src="images/lego.jpg" alt="Lego" class="img-default" />
 					<img src="images/legochange.jpg" alt="" class="img-hover" />
+					<span class="lego-speech" hidden>HELLO</span>
 				</div>
 				<p class="welcome-text">Welcome</p>
 				<p class="intro-text">standjoon archive studio</p>
@@ -169,6 +201,29 @@
 			document.addEventListener("DOMContentLoaded", function() {
 				const legoBox = document.querySelector(".hover-image-box");
 				const hoverImage = legoBox.querySelector(".img-hover");
+				const speech = legoBox.querySelector(".lego-speech");
+				const messages = ["HELLO", "CLICK THE RED BLOCK"];
+				let speechTimer;
+
+				legoBox.addEventListener("pointerenter", function(event) {
+					if (event.pointerType !== "mouse" || !speech.hidden) return;
+					let messageIndex = 0;
+					speech.textContent = messages[messageIndex];
+					speech.hidden = false;
+					speechTimer = window.setInterval(function() {
+						messageIndex = (messageIndex + 1) % messages.length;
+						speech.textContent = messages[messageIndex];
+					}, 1800);
+				});
+
+				function hideSpeech(event) {
+					if (event.pointerType !== "mouse") return;
+					window.clearInterval(speechTimer);
+					speech.hidden = true;
+				}
+
+				legoBox.addEventListener("pointerleave", hideSpeech);
+				legoBox.addEventListener("pointercancel", hideSpeech);
 
 				// Keep the default pose visible until the hover image can be painted.
 				hoverImage.decode().then(function() {
