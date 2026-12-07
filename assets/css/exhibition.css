@@ -91,10 +91,10 @@
 	position: absolute;
 	grid-row: 3 / 4;
 	grid-column: 1 / 2;
-	inset: 0 calc(-1 * var(--exhibition-gutter)) -70px;
+	inset: clamp(8px, 1.2vw, 20px) calc(-1 * var(--exhibition-gutter)) -70px;
 	z-index: -1;
-	border-top: 1px solid #e3dfd8;
-	background: linear-gradient(to bottom, #f1efeb, #f8f7f5);
+	border-top: 1px solid #dedbd7;
+	background: linear-gradient(to bottom, rgb(48 43 37 / 12%), rgb(48 43 37 / 4%) 12px, transparent 40px), #fff;
 	pointer-events: none;
 }
 
