@@ -266,3 +266,19 @@
 .gallery-barrier-shadows::after {
 	left: 94.6%;
 }
+
+@media (min-width: 737px) {
+	.page-container:has(.is-exhibition) {
+		--exhibition-bottom-space: clamp(12px, 2.5svh, 32px);
+		grid-template-rows: minmax(min-content, 1fr) auto auto;
+		padding-block: clamp(52px, 6svh, 70px) var(--exhibition-bottom-space);
+	}
+
+	.page-container:has(.is-exhibition)::after {
+		bottom: calc(-1 * var(--exhibition-bottom-space));
+	}
+
+	.gallery-grid.is-exhibition {
+		padding-top: clamp(12px, 3svh, 48px);
+	}
+}
