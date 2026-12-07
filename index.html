@@ -202,23 +202,18 @@
 				const legoBox = document.querySelector(".hover-image-box");
 				const hoverImage = legoBox.querySelector(".img-hover");
 				const speech = legoBox.querySelector(".lego-speech");
-				const messages = ["HELLO", "CLICK THE RED BLOCK"];
-				let speechTimer;
+				const messages = ["HELLO", "CLICK THE RED BUTTON"];
+				let nextMessageIndex = 0;
 
 				legoBox.addEventListener("pointerenter", function(event) {
 					if (event.pointerType !== "mouse" || !speech.hidden) return;
-					let messageIndex = 0;
-					speech.textContent = messages[messageIndex];
+					speech.textContent = messages[nextMessageIndex];
+					nextMessageIndex = (nextMessageIndex + 1) % messages.length;
 					speech.hidden = false;
-					speechTimer = window.setInterval(function() {
-						messageIndex = (messageIndex + 1) % messages.length;
-						speech.textContent = messages[messageIndex];
-					}, 1800);
 				});
 
 				function hideSpeech(event) {
 					if (event.pointerType !== "mouse") return;
-					window.clearInterval(speechTimer);
 					speech.hidden = true;
 				}
 
