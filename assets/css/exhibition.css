@@ -139,6 +139,11 @@
 	margin-left: min(14vw, 254px);
 }
 
+.is-exhibition .gallery-item,
+.is-exhibition .gallery-img-box {
+	background: transparent;
+}
+
 .is-exhibition .gallery-img-box {
 	height: clamp(165px, 46vh, 500px);
 	opacity: 0.65;
