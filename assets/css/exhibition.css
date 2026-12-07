@@ -83,7 +83,7 @@
 	margin-top: 0;
 	padding-block: 70px;
 	padding-inline: var(--exhibition-gutter);
-	background: #fdfcfb;
+	background: radial-gradient(ellipse at 50% 35%, #fff 16%, #f5f5f4 100%);
 }
 
 .page-container:has(.is-exhibition)::after {
@@ -93,8 +93,11 @@
 	grid-column: 1 / 2;
 	inset: clamp(8px, 1.2vw, 20px) calc(-1 * var(--exhibition-gutter)) -70px;
 	z-index: -1;
-	border-top: 1px solid #dedbd7;
-	background: linear-gradient(to bottom, rgb(48 43 37 / 12%), rgb(48 43 37 / 4%) 24px, transparent 80px), #fff;
+	border-top: 3px solid #4c4e4f;
+	background:
+		linear-gradient(to bottom, rgb(28 31 33 / 23%), rgb(28 31 33 / 7%) 5px, transparent 19px),
+		linear-gradient(to bottom, rgb(255 255 255 / 18%), rgb(255 255 255 / 28%)),
+		url("../../images/gallery-concrete.webp") center 58% / cover no-repeat #e7e7e7;
 	pointer-events: none;
 }
 
