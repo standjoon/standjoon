@@ -40,15 +40,18 @@
 
 			/* 메뉴 스타일 깔끔하게 정돈 */
 			#nav > ul > li.current > a, 
-			#nav > ul > li:hover > a {
+			#nav > ul > li > a:hover,
+			#nav > ul > li > a:focus-visible {
 				background: transparent !important; 
-				color: #111111 !important;          
+				color: #a92b26 !important;
 				box-shadow: none !important;        
 			}
 			
 			#nav > ul > li > a {
 				color: #555555 !important;
 				background: transparent !important;
+				text-decoration: none !important;
+				border-bottom: 0;
 				font-weight: 400 !important;
 				letter-spacing: -0.3px !important;
 			}

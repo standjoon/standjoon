@@ -69,8 +69,7 @@
 .lego-nav a:focus-visible,
 .lego-nav a[aria-current="page"] {
 	color: #a92b26;
-	text-decoration: underline;
-	text-underline-offset: 0.3em;
+	text-decoration: none;
 }
 
 @keyframes lego-nav-enter {
