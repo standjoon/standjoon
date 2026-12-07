@@ -98,6 +98,8 @@
 				pointer-events: none;
 			}
 
+			.lego-speech .red-block { color: #a92b26; }
+
 			.lego-speech::after {
 				content: "";
 				position: absolute;
@@ -202,12 +204,12 @@
 				const legoBox = document.querySelector(".hover-image-box");
 				const hoverImage = legoBox.querySelector(".img-hover");
 				const speech = legoBox.querySelector(".lego-speech");
-				const messages = ["HELLO", "CLICK THE RED BUTTON"];
+				const messages = ["HELLO", 'CLICK THE <span class="red-block">RED BLOCK</span>'];
 				let nextMessageIndex = 0;
 
 				legoBox.addEventListener("pointerenter", function(event) {
 					if (event.pointerType !== "mouse" || !speech.hidden) return;
-					speech.textContent = messages[nextMessageIndex];
+					speech.innerHTML = messages[nextMessageIndex];
 					nextMessageIndex = (nextMessageIndex + 1) % messages.length;
 					speech.hidden = false;
 				});

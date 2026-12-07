@@ -269,7 +269,38 @@
 				}
 			};
 
-			if (projectData[idNum]) {
+			const isArtwork = urlParams.get("collection") === "artwork";
+			const artworkData = {
+				"1": { title: "Emoticon Design", img: "images/2-2 perspective.jpg" },
+				"2": { title: "Instatoon Example", img: "images/lego.png" }
+			};
+			const backLink = document.querySelector(".back-link");
+			if (isArtwork) {
+				backLink.href = "Artwork.html";
+				backLink.textContent = "← Back to Artwork";
+				document.querySelector("#nav .current").classList.remove("current");
+				document.querySelector('#nav a[href="Artwork.html"]').parentElement.classList.add("current");
+			}
+			if (urlParams.get("view") === "exhibition") {
+				const backUrl = new URL(backLink.href);
+				backUrl.searchParams.set("view", "exhibition");
+				backUrl.searchParams.set("project", idNum);
+				backLink.href = backUrl.href;
+			}
+
+			if (isArtwork) {
+				const artwork = Object.hasOwn(artworkData, idNum) ? artworkData[idNum] : null;
+				document.getElementById("p-title").textContent = artwork ? artwork.title : "Artwork unavailable";
+				document.getElementById("p-subtitle").textContent = artwork ? "2024" : "";
+				document.querySelector(".detail-content").hidden = true;
+				const image = document.getElementById("p-img");
+				if (artwork) {
+					image.src = artwork.img;
+					image.alt = artwork.title;
+				} else {
+					image.hidden = true;
+				}
+			} else if (projectData[idNum]) {
 				document.getElementById('p-title').innerText = projectData[idNum].title;
 				document.getElementById('p-subtitle').innerText = projectData[idNum].subtitle;
 				document.getElementById('p-img').src = projectData[idNum].img;
