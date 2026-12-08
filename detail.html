@@ -352,6 +352,7 @@
 							const marker = document.createElement("div");
 							marker.className = "detail-map-marker";
 							new maplibregl.Marker({ element: marker }).setLngLat(center).addTo(map);
+							map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 						});
 						map.on("error", () => {
 							if (!map.getStyle()?.layers?.length) mapBox.hidden = true;
