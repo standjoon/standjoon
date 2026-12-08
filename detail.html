@@ -230,6 +230,11 @@
 
 			// 📌 각 프로젝트별 정보와 '실제 위치(location)' 세팅
 			const projectData = {
+				"7": {
+					title: "CHD TRANSFER",
+					subtitle: "2023",
+					img: "images/chd-transfer.png"
+				},
 				"1": { 
 					title: "thisconnect museum", 
 					subtitle: "This connect Museum", 
@@ -314,53 +319,59 @@
 					if (artwork) image.parentElement.textContent = "이미지 준비 중";
 				}
 			} else if (Object.hasOwn(projectData, idNum)) {
-				document.getElementById('p-title').innerText = projectData[idNum].title;
-				document.getElementById('p-subtitle').innerText = projectData[idNum].subtitle;
-				document.getElementById('p-img').src = projectData[idNum].img;
-				document.getElementById('p-desc1').innerText = projectData[idNum].desc1;
-				document.getElementById('p-desc2').innerText = projectData[idNum].desc2;
-				
-				const center = projectData[idNum].location;
-				const [longitude, latitude] = center;
-				const zoom = 16;
-				const mapBox = document.getElementById("p-map");
-				document.getElementById("p-location").hidden = false;
-				document.getElementById("p-map-link").href =
-					`https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=${zoom}/${latitude}/${longitude}`;
+				const project = projectData[idNum];
+				document.getElementById('p-title').innerText = project.title;
+				document.getElementById('p-subtitle').innerText = project.subtitle;
+				const image = document.getElementById('p-img');
+				image.src = project.img;
+				image.alt = project.title;
+				document.querySelector(".detail-content").hidden = !project.desc1 && !project.desc2 && !project.location;
+				document.getElementById('p-desc1').innerText = project.desc1 || "";
+				document.getElementById('p-desc2').innerText = project.desc2 || "";
 
-				document.addEventListener("DOMContentLoaded", () => {
-					if (!window.maplibregl) {
-						mapBox.hidden = true;
-						return;
-					}
-					try {
-						const map = new maplibregl.Map({
-							container: mapBox,
-							style: "https://tiles.openfreemap.org/styles/positron",
-							center,
-							zoom,
-							interactive: false
-						});
+				if (project.location) {
+					const center = project.location;
+					const [longitude, latitude] = center;
+					const zoom = 16;
+					const mapBox = document.getElementById("p-map");
+					document.getElementById("p-location").hidden = false;
+					document.getElementById("p-map-link").href =
+						`https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=${zoom}/${latitude}/${longitude}`;
 
-						map.once("load", () => {
-							for (const layer of map.getStyle().layers) {
-								if (/^(highway-shield|road_shield|airport)/.test(layer.id)) {
-									map.setLayoutProperty(layer.id, "visibility", "none");
+					document.addEventListener("DOMContentLoaded", () => {
+						if (!window.maplibregl) {
+							mapBox.hidden = true;
+							return;
+						}
+						try {
+							const map = new maplibregl.Map({
+								container: mapBox,
+								style: "https://tiles.openfreemap.org/styles/positron",
+								center,
+								zoom,
+								interactive: false
+							});
+
+							map.once("load", () => {
+								for (const layer of map.getStyle().layers) {
+									if (/^(highway-shield|road_shield|airport)/.test(layer.id)) {
+										map.setLayoutProperty(layer.id, "visibility", "none");
+									}
 								}
-							}
-							map.setPaintProperty("water", "fill-color", "#dedede");
-							const marker = document.createElement("div");
-							marker.className = "detail-map-marker";
-							new maplibregl.Marker({ element: marker }).setLngLat(center).addTo(map);
-							map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-						});
-						map.on("error", () => {
-							if (!map.getStyle()?.layers?.length) mapBox.hidden = true;
-						});
-					} catch {
-						mapBox.hidden = true;
-					}
-				}, { once: true });
+								map.setPaintProperty("water", "fill-color", "#dedede");
+								const marker = document.createElement("div");
+								marker.className = "detail-map-marker";
+								new maplibregl.Marker({ element: marker }).setLngLat(center).addTo(map);
+								map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+							});
+							map.on("error", () => {
+								if (!map.getStyle()?.layers?.length) mapBox.hidden = true;
+							});
+						} catch {
+							mapBox.hidden = true;
+						}
+					}, { once: true });
+				}
 			} else {
 				document.getElementById('p-title').innerText = "PROJECT TITLE " + idNum;
 				document.getElementById('p-subtitle').innerText = "Architecture & Space Archive";
