@@ -6,16 +6,6 @@
 	if (!cards.length) return;
 
 	const links = cards.map(card => new URL(card.href));
-	const reflection = document.createElement("img");
-	reflection.className = "exhibition-reflection";
-	reflection.alt = "";
-	reflection.hidden = true;
-	gallery.parentElement.append(reflection);
-
-	const reflectionSize = new ResizeObserver(([entry]) => {
-		reflection.style.width = `${entry.contentRect.width}px`;
-	});
-
 	let activeIndex = 0;
 	let lastWheelStep = -Infinity;
 	let frame = 0;
@@ -28,15 +18,6 @@
 		cards[activeIndex].classList.remove("is-centered");
 		activeIndex = index;
 		cards[activeIndex].classList.add("is-centered");
-
-		reflectionSize.disconnect();
-		const image = cards[activeIndex].querySelector(".gallery-display img");
-		reflection.hidden = !image;
-		if (image) {
-			reflection.src = image.currentSrc || image.src;
-			reflection.style.width = `${image.getBoundingClientRect().width}px`;
-			reflectionSize.observe(image);
-		}
 	}
 
 	function saveView(enabled) {
@@ -72,8 +53,6 @@
 			updatePosition(index);
 			moveTo(index, false);
 		} else {
-			reflection.hidden = true;
-			reflectionSize.disconnect();
 			gallery.removeAttribute("tabindex");
 			cards[activeIndex].classList.remove("is-centered");
 			gallery.scrollLeft = 0;
