@@ -162,14 +162,17 @@
 					width: 100%;
 				}
 			}
-			.gallery-img-box img[src="images/chd-transfer.png"] {
+			.gallery-img-box img:is([src="images/chd-transfer.png"], [src="images/instatoon-preview.png"]) {
 				width: 100%;
 				aspect-ratio: 1;
 				object-fit: cover;
+			}
+
+			.gallery-img-box img[src="images/chd-transfer.png"] {
 				object-position: 54% center;
 			}
 
-			.is-exhibition .gallery-display:has(> img[src="images/chd-transfer.png"]) {
+			.is-exhibition .gallery-display:has(> img:is([src="images/chd-transfer.png"], [src="images/instatoon-preview.png"])) {
 				width: min(90%, clamp(148.5px, 41.4vh, 450px));
 			}
 		</style>
@@ -213,7 +216,7 @@
 				{ id: 3, title: "songpa New housing", desc: "2023", img: "images/songpa sum.jpg" },
 				{ id: 2, title: "UAM Masterplan", desc: "2023", img: "images/uam sum.jpg" },
 				{ id: 7, title: "CHD TRANSFER", desc: "2023", img: "images/chd-transfer.png" },
-				{ id: 1, title: "thisconnect museum", desc: "2022", img: "images/2-2 perspective.jpg" }
+				{ id: 1, title: "thisconnect museum", desc: "2022", img: "images/instatoon-preview.png" }
 			];
 
 			const container = document.getElementById('gallery-container');
