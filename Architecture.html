@@ -162,22 +162,6 @@
 					width: 100%;
 				}
 			}
-			.exhibition-visitor {
-				display: none;
-			}
-
-			.is-exhibition:has(.exhibition-scroll-hint + .is-centered) + .exhibition-visitor {
-				display: block;
-				position: absolute;
-				grid-area: 3 / 1 / 4 / 2;
-				top: calc(clamp(8px, 1.2vw, 20px) + clamp(14px, 2.6svh, 28px));
-				left: 12%;
-				height: clamp(72px, 14vw, min(26svh, 278px));
-				width: auto;
-				transform: translate(-50%, -100%);
-				filter: drop-shadow(0 3px 2px rgb(0 0 0 / 13%));
-				pointer-events: none;
-			}
 		</style>
 	</head>
 	<body class="is-preload">
@@ -206,7 +190,6 @@
 					<span class="exhibition-scroll-hint">SCROLL TO MOVE &gt;</span>
 					<!-- 자바스크립트에 의해 카드가 자동으로 생성됩니다. -->
 				</div>
-				<img class="exhibition-visitor" src="images/exhibition-visitor.webp" alt="" />
 			</div>
 
 		</div>
