@@ -101,6 +101,54 @@
 	pointer-events: none;
 }
 
+.exhibition-floor-sign {
+	display: none;
+}
+
+.page-container:has(.is-exhibition) .exhibition-floor-sign {
+	position: absolute;
+	grid-area: 3 / 1 / 4 / 2;
+	top: clamp(22px, 4svh, 44px);
+	left: calc(50% + clamp(65px, 13vw, 250px));
+	display: block;
+	width: clamp(34px, 3vw, 54px);
+	height: clamp(42px, 3.6vw, 65px);
+	pointer-events: none;
+}
+
+.exhibition-floor-sign::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 1px 28%;
+	background: #d6d6d4;
+	clip-path: polygon(20% 0, 80% 0, 100% 94%, 70% 100%, 0 89%);
+}
+
+.exhibition-floor-sign::after {
+	content: "";
+	position: absolute;
+	inset: auto -12% -4px -8%;
+	height: 8px;
+	background: rgb(0 0 0 / 13%);
+	border-radius: 50%;
+	filter: blur(4px);
+	z-index: -1;
+}
+
+.exhibition-floor-sign span {
+	position: absolute;
+	inset: 0 15% 0 4%;
+	display: grid;
+	place-content: center;
+	border: 1px solid #e5e5e3;
+	background: linear-gradient(160deg, #fff 30%, #f3f3f1);
+	color: #555;
+	font: 600 clamp(4.5px, 0.35vw, 6.5px) / 1.3 sans-serif;
+	letter-spacing: 0.05em;
+	text-align: center;
+	transform: skewX(-8deg);
+}
+
 .page-container:has(.is-exhibition) .exhibition-toolbar {
 	align-self: start;
 }
