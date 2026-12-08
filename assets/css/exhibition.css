@@ -107,12 +107,12 @@
 	grid-area: 3 / 1 / 4 / 2;
 	top: calc(var(--exhibition-floor-inset) + 12px);
 	left: 50%;
-	height: clamp(32px, 7svh, 74px);
+	height: clamp(56px, 16svh, 160px);
 	object-fit: fill;
 	transform: translateX(-50%) scaleY(-1);
 	filter: blur(8px) saturate(0.55);
-	mask-image: linear-gradient(to bottom, transparent 5%, #000 65%, transparent);
-	opacity: 0.09;
+	mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 40%) 25%, #000 82%, transparent);
+	opacity: 0.075;
 	pointer-events: none;
 }
 
