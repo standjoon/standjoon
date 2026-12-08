@@ -162,19 +162,6 @@
 					width: 100%;
 				}
 			}
-			.gallery-img-box img:is([src="images/chd-transfer.png"], [src="images/instatoon-preview.png"]) {
-				width: 100%;
-				aspect-ratio: 1;
-				object-fit: cover;
-			}
-
-			.gallery-img-box img[src="images/chd-transfer.png"] {
-				object-position: 54% center;
-			}
-
-			.is-exhibition .gallery-display:has(> img:is([src="images/chd-transfer.png"], [src="images/instatoon-preview.png"])) {
-				width: min(90%, clamp(148.5px, 41.4vh, 450px));
-			}
 		</style>
 	</head>
 	<body class="is-preload">
@@ -210,13 +197,13 @@
 		<!-- 🪄 자바스크립트 자동 생성 및 정렬 시스템 -->
 		<script>
 			const projects = [
-				{ id: 6, title: "oil rig renov", desc: "2025", img: "images/oil sum.jpg" },
-				{ id: 5, title: "igari joomak", desc: "2024", img: "images/igari sum.jpg" },
-				{ id: 4, title: "[0,0,-1]", desc: "2024", img: "images/under sum.png" },
-				{ id: 3, title: "songpa New housing", desc: "2023", img: "images/songpa sum.jpg" },
-				{ id: 2, title: "UAM Masterplan", desc: "2023", img: "images/uam sum.jpg" },
-				{ id: 7, title: "CHD TRANSFER", desc: "2023", img: "images/chd-transfer.png" },
-				{ id: 1, title: "thisconnect museum", desc: "2022", img: "images/instatoon-preview.png" }
+				{ id: 6, title: "oil rig renov", desc: "2025", img: "images/watermarked/oil-sum.webp" },
+				{ id: 5, title: "igari joomak", desc: "2024", img: "images/watermarked/igari-sum.webp" },
+				{ id: 4, title: "[0,0,-1]", desc: "2024", img: "images/watermarked/under-sum.webp" },
+				{ id: 3, title: "songpa New housing", desc: "2023", img: "images/watermarked/songpa-sum.webp" },
+				{ id: 2, title: "UAM Masterplan", desc: "2023", img: "images/watermarked/uam-sum.webp" },
+				{ id: 7, title: "CHD TRANSFER", desc: "2023", img: "images/watermarked/chd-transfer-square.webp" },
+				{ id: 1, title: "thisconnect museum", desc: "2022", img: "images/watermarked/instatoon-preview-square.webp" }
 			];
 
 			const container = document.getElementById('gallery-container');
@@ -248,7 +235,7 @@
 		<script src="assets/js/browser.min.js"></script>
 		<script src="assets/js/breakpoints.min.js"></script>
 		<script src="assets/js/util.js"></script>
-		<script src="assets/js/main.js"></script>
+		<script src="assets/js/main.js?v=watermark"></script>
 
 	</body>
 </html>

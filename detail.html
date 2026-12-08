@@ -233,12 +233,12 @@
 				"7": {
 					title: "CHD TRANSFER",
 					subtitle: "2023",
-					img: "images/chd-transfer.png"
+					img: "images/watermarked/chd-transfer.webp"
 				},
 				"1": { 
 					title: "thisconnect museum", 
 					subtitle: "This connect Museum", 
-					img: "images/2-2 perspective.jpg",
+					img: "images/watermarked/2-2-perspective.webp",
 					desc1: "Daegu covered stream museum", 
 					desc2: "Not dis just this",
 					location: [128.6180625, 35.8665625] 
@@ -246,7 +246,7 @@
 				"2": { 
 					title: "UAM Masterplan", 
 					subtitle: "Urban Air Mobility Architecture", 
-					img: "images/uam masterplan.jpg",
+					img: "images/watermarked/uam-masterplan.webp",
 					desc1: "Daegu UAM-Urban masterplan.", 
 					desc2: "how to draw new Axis City.",
 					location: [128.6284375, 35.8621875] 
@@ -254,7 +254,7 @@
 				"3": { 
 					title: "SONGPA New housing", 
 					subtitle: "2023", 
-					img: "images/songpa.jpg",
+					img: "images/watermarked/songpa.webp",
 					desc1: "설명이 들어갈 자리입니다.", 
 					desc2: "추가 상세 설명입니다.",
 					location: [127.1299978, 37.4977319] 
@@ -262,7 +262,7 @@
 				"4": { 
 					title: "[0,0,-1]", 
 					subtitle: "2024", 
-					img: "images/under.jpg",
+					img: "images/watermarked/under.webp",
 					desc1: "underbridge housing architecture competition.", 
 					desc2: "New York Manhattan housing",
 					location: [-73.9908125, 40.7074375] 
@@ -270,7 +270,7 @@
 				"5": { 
 					title: "Joomak Igari", 
 					subtitle: "2024", 
-					img: "images/igari.jpg",
+					img: "images/watermarked/igari.webp",
 					desc1: "Igari rennovation project", 
 					desc2: "추가 상세 설명입니다.",
 					location: [129.3851875, 36.1836875] 
@@ -278,7 +278,7 @@
 				"6": { 
 					title: "Oil rig renovation", 
 					subtitle: "2025", 
-					img: "images/oil sum.jpg",
+					img: "images/watermarked/oil-sum.webp",
 					desc1: "설명이 들어갈 자리입니다.", 
 					desc2: "추가 상세 설명입니다.",
 					location: [129.3834375, 35.5089375] 
@@ -287,8 +287,8 @@
 
 			const isArtwork = urlParams.get("collection") === "artwork";
 			const artworkData = {
-				"1": { title: "Emoticon Design", img: "images/2-2 perspective.jpg" },
-				"2": { title: "RENDER", img: "images/instatoon-preview.png" }
+				"1": { title: "Emoticon Design", img: "images/watermarked/2-2-perspective.webp" },
+				"2": { title: "RENDER", img: "images/watermarked/instatoon-preview.webp" }
 			};
 			const backLink = document.querySelector(".back-link");
 			if (isArtwork) {
@@ -384,6 +384,6 @@
 		<script src="assets/js/browser.min.js"></script>
 		<script src="assets/js/breakpoints.min.js"></script>
 		<script src="assets/js/util.js"></script>
-		<script src="assets/js/main.js"></script>
+		<script src="assets/js/main.js?v=watermark"></script>
 	</body>
 </html>
