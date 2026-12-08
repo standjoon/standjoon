@@ -9,6 +9,8 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://hangeul.pstatic.net/hangeul_static/css/NanumHuman.css" rel="stylesheet">
+		<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.css" />
+		<script src="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.js" defer></script>
 		<style>
 			/* 🏛️ 헬베티카 및 모던 시스템 고딕 강제 적용 */
 			body, h1, h2, h3, h4, h5, h6, p, a, span { 
@@ -130,25 +132,34 @@
 				text-transform: uppercase;
 			}
 
-			/* 🗺️ 오픈하우스 서울 스타일의 무광 흑백 다이어그램 맵 박스 (불필요한 UI 완벽 크롭) */
+			#p-location[hidden], .detail-map-box[hidden] {
+				display: none;
+			}
+
 			.detail-map-box {
 				width: 100%;
 				height: 420px;
 				margin-top: 20px;
-				position: relative;
-				overflow: hidden; /* 밖으로 튀어나오는 팝업, 로고, 버튼들을 깔끔하게 잘라냄 */
-				border: 1px solid #eaeaea; 
+				background: #f6f6f6;
+				border: 1px solid #eaeaea;
 			}
 
-			.detail-map-box iframe {
-				position: absolute;
-				top: -110px;  /* 좌측 상단 팝업 카드가 프레임 위로 완전히 벗어나도록 밀어냄 */
-				left: 0;
-				width: 100% !important;
-				height: 540px !important; /* 밀어올린 만큼 높이를 늘려줌 */
-				border: none;
-				/* 💡 오픈하우스서울처럼 알록달록한 색상을 죽이고 시크한 무광 흑백톤으로 강제 변환 */
-				filter: grayscale(100%) contrast(125%) brightness(105%);
+			.detail-map-box canvas {
+				filter: grayscale(1);
+			}
+
+			.detail-map-marker {
+				width: 14px;
+				height: 14px;
+				border: 2px solid #fff;
+				border-radius: 50%;
+				background: #111;
+				box-shadow: 0 0 0 1px rgb(0 0 0 / 18%);
+			}
+
+			.detail-map-link {
+				display: inline-block;
+				margin-top: 0.5rem;
 			}
 
 			/* 모바일 화면 대응 */
@@ -161,10 +172,6 @@
 				}
 				.detail-map-box {
 					height: 300px;
-				}
-				.detail-map-box iframe {
-					height: 420px !important;
-					top: -90px;
 				}
 			}
 		</style>
@@ -206,11 +213,11 @@
 					<h3>Design Concept</h3>
 					<p id="p-desc2">스케치업 모델링을 통한 공간감 스터디와 재료적 특성을 담아내는 상세 설명란입니다.</p>
 
-					<!-- 🗺️ 무광 흑백 다이어그램 맵 영역 -->
-					<h3>Location Map</h3>
-					<div class="detail-map-box">
-						<iframe id="p-map" src="" allowfullscreen="" loading="lazy"></iframe>
-					</div>
+					<section id="p-location" hidden aria-labelledby="p-location-title">
+						<h3 id="p-location-title">Location Map</h3>
+						<div class="detail-map-box" id="p-map" aria-label="Project location map"></div>
+						<a class="detail-map-link" id="p-map-link" target="_blank" rel="noopener">지도에서 열기 ↗</a>
+					</section>
 				</div>
 			</div>
 
@@ -229,7 +236,7 @@
 					img: "images/2-2 perspective.jpg",
 					desc1: "Daegu covered stream museum", 
 					desc2: "Not dis just this",
-					location: "VJ89+J6 Daegu" 
+					location: [128.6180625, 35.8665625] 
 				},
 				"2": { 
 					title: "UAM Masterplan", 
@@ -237,7 +244,7 @@
 					img: "images/uam masterplan.jpg",
 					desc1: "Daegu UAM-Urban masterplan.", 
 					desc2: "how to draw new Axis City.",
-					location: "VJ6H+V9 Daegu" 
+					location: [128.6284375, 35.8621875] 
 				},
 				"3": { 
 					title: "SONGPA New housing", 
@@ -245,7 +252,7 @@
 					img: "images/songpa.jpg",
 					desc1: "설명이 들어갈 자리입니다.", 
 					desc2: "추가 상세 설명입니다.",
-					location: "Ogeum-ro 40-gil, Songpa-gu, Seoul" 
+					location: [127.1299978, 37.4977319] 
 				},
 				"4": { 
 					title: "[0,0,-1]", 
@@ -253,7 +260,7 @@
 					img: "images/under.jpg",
 					desc1: "underbridge housing architecture competition.", 
 					desc2: "New York Manhattan housing",
-					location: "P245+XM, New York, NY" 
+					location: [-73.9908125, 40.7074375] 
 				},
 				"5": { 
 					title: "Joomak Igari", 
@@ -261,7 +268,7 @@
 					img: "images/igari.jpg",
 					desc1: "Igari rennovation project", 
 					desc2: "추가 상세 설명입니다.",
-					location: "59MP+F3 Pohang, Gyeongsangbuk-do" 
+					location: [129.3851875, 36.1836875] 
 				},
 				"6": { 
 					title: "Oil rig renovation", 
@@ -269,7 +276,7 @@
 					img: "images/oil sum.jpg",
 					desc1: "설명이 들어갈 자리입니다.", 
 					desc2: "추가 상세 설명입니다.",
-					location: "G95M+H9 Ulsan" 
+					location: [129.3834375, 35.5089375] 
 				}
 			};
 
@@ -306,17 +313,53 @@
 					image.hidden = true;
 					if (artwork) image.parentElement.textContent = "이미지 준비 중";
 				}
-			} else if (projectData[idNum]) {
+			} else if (Object.hasOwn(projectData, idNum)) {
 				document.getElementById('p-title').innerText = projectData[idNum].title;
 				document.getElementById('p-subtitle').innerText = projectData[idNum].subtitle;
 				document.getElementById('p-img').src = projectData[idNum].img;
 				document.getElementById('p-desc1').innerText = projectData[idNum].desc1;
 				document.getElementById('p-desc2').innerText = projectData[idNum].desc2;
 				
-				// 🗺️ 구글 맵 임베드 링크 생성 (z=16 줌 레벨 적용)
-				const loc = projectData[idNum].location;
-				const mapFrame = document.getElementById('p-map');
-				mapFrame.src = `https://www.google.com/maps?q=${encodeURIComponent(loc)}&z=16&output=embed`;
+				const center = projectData[idNum].location;
+				const [longitude, latitude] = center;
+				const zoom = 16;
+				const mapBox = document.getElementById("p-map");
+				document.getElementById("p-location").hidden = false;
+				document.getElementById("p-map-link").href =
+					`https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=${zoom}/${latitude}/${longitude}`;
+
+				document.addEventListener("DOMContentLoaded", () => {
+					if (!window.maplibregl) {
+						mapBox.hidden = true;
+						return;
+					}
+					try {
+						const map = new maplibregl.Map({
+							container: mapBox,
+							style: "https://tiles.openfreemap.org/styles/positron",
+							center,
+							zoom,
+							interactive: false
+						});
+
+						map.once("load", () => {
+							for (const layer of map.getStyle().layers) {
+								if (/^(highway-shield|road_shield|airport)/.test(layer.id)) {
+									map.setLayoutProperty(layer.id, "visibility", "none");
+								}
+							}
+							map.setPaintProperty("water", "fill-color", "#dedede");
+							const marker = document.createElement("div");
+							marker.className = "detail-map-marker";
+							new maplibregl.Marker({ element: marker }).setLngLat(center).addTo(map);
+						});
+						map.on("error", () => {
+							if (!map.getStyle()?.layers?.length) mapBox.hidden = true;
+						});
+					} catch {
+						mapBox.hidden = true;
+					}
+				}, { once: true });
 			} else {
 				document.getElementById('p-title').innerText = "PROJECT TITLE " + idNum;
 				document.getElementById('p-subtitle').innerText = "Architecture & Space Archive";
