@@ -162,6 +162,16 @@
 					width: 100%;
 				}
 			}
+			.gallery-img-box img[src="images/chd-transfer.png"] {
+				width: 100%;
+				aspect-ratio: 1;
+				object-fit: cover;
+				object-position: 54% center;
+			}
+
+			.is-exhibition .gallery-display:has(> img[src="images/chd-transfer.png"]) {
+				width: min(90%, clamp(148.5px, 41.4vh, 450px));
+			}
 		</style>
 	</head>
 	<body class="is-preload">
