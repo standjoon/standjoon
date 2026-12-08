@@ -122,10 +122,29 @@
 	display: none;
 }
 
-.is-exhibition::before,
 .is-exhibition::after {
 	content: "";
 	flex: 0 0 calc((100% - var(--exhibition-card-width)) / 2);
+}
+
+.exhibition-scroll-hint {
+	display: none;
+}
+
+.is-exhibition .exhibition-scroll-hint {
+	display: grid;
+	flex: 0 0 calc((100% - var(--exhibition-card-width)) / 2);
+	min-width: 0;
+	place-items: center;
+	text-align: center;
+	visibility: hidden;
+	color: #696969;
+	font-size: clamp(0.625rem, 1vw, 0.875rem);
+	letter-spacing: 0.1em;
+}
+
+.is-exhibition .exhibition-scroll-hint:has(+ .is-centered) {
+	visibility: visible;
 }
 
 .is-exhibition .gallery-item {
